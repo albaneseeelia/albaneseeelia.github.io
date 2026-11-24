@@ -83,14 +83,18 @@ main{padding:14px 18px 40px;max-width:1280px;margin:0 auto}
 .ns .mut,.ns .cd span{color:#4a5f8f}.ns .bd{background:rgba(255,255,255,.65);border:1px solid rgba(91,141,239,.4);color:var(--b1)}.ns .go{color:var(--b1)}.ns .nt{color:#12244a}.ns .cd div{background:rgba(255,255,255,.7);border:1px solid rgba(91,141,239,.3);color:var(--ink)}
 </style></head><body>
 <header><div class="logo">Garmin <i>Analytics</i></div>
-<div class="hm"><span><span class="dot"></span><b>Garmin</b> · via Running Workout</span><span id="clk"></span><span><b id="nact"></b> allenamenti</span><span>Aggiornato: <b>16/11/2026</b></span></div>
+<div class="hm"><span><span class="dot"></span><b>Garmin</b> · via Running Workout</span><span id="clk"></span><span><b id="nact"></b> allenamenti</span><span>Aggiornato: <b>24/11/2026</b></span></div>
 <button class="btn p" onclick="upd()">Aggiorna dati</button></header>
 <nav id="nav"></nav><main id="app"></main><div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-// ===== DATI (Garmin via Running Workout, 22/09/2026 – 15/11/2026 ore 08:13) =====
+// ===== DATI (Garmin via Running Workout, 22/09/2026 – 21/11/2026 ore 08:53) =====
 // [id, data, tipo, nome, durata s, km, FC media, FC max, cadenza, kcal]
 const RAW=[
+["25149454842","2026-11-21 08:53","RUNNING","San Martino di Lupari - TempoRun",3866,14.81,151,175,182,841],
+["25133330522","2026-11-19 16:51","RUNNING","San Martino di Lupari Running",3701,13.41,143,154,178,817],
+["25119038596","2026-11-18 11:04","RUNNING","San Martino di Lupari - Bowden Ladder",3897,13.4,141,170,170,766],
+["25099649303","2026-11-16 16:47","RUNNING","San Martino di Lupari Running",3081,10.21,137,153,177,625],
 ["25084347136","2026-11-15 08:13","RUNNING","San Martino di Lupari - TwoMoreWeeks",6256,24.49,152,168,183,1340],
 ["25067989947","2026-11-13 16:55","RUNNING","San Martino di Lupari - UnderOver",3900,14.86,150,176,182,926],
 ["25041925444","2026-11-11 10:31","RUNNING","San Martino di Lupari Running",4328,15.06,141,150,180,957],
@@ -144,7 +148,9 @@ const RAW=[
 ["24471872665","2026-09-23 14:59","ROAD_BIKING","San Martino di Lupari Road Cycling",6914,58.4,116,134,89,1139],
 ["24458869744","2026-09-22 15:45","RUNNING","San Martino di Lupari Running",4109,15.0,144,157,null,985]];
 // Lap disponibili dal connettore: [km, durata s, FC media]
-const LAPS={"25084347136":[[7,1975,142],[6,1391,161],[1,287,149],[6,1358,163],[4,1116,144],[0.49,129,146]],
+const LAPS={"25149454842":[[5.22,1500,147],[3,645,163],[0.23,150,119],[2.81,588,168],[3.25,900,144],[0.3,84,142]],
+"25119038596":[[3.32,991,143],[0.1,60,110],[0.4,87,137],[0.09,60,128],[0.4,86,145],[0.09,60,134],[0.4,85,144],[0.09,60,123],[0.4,85,148],[0.09,60,133],[0.4,83,140],[0.09,60,129],[0.4,83,140],[0.09,60,130],[0.4,83,139],[0.08,60,130],[0.4,81,138],[0.08,60,136],[0.4,78,138],[0.09,60,140],[0.4,77,140],[0.11,60,139],[0.4,78,142],[0.08,60,139],[0.4,77,146],[0.09,60,142],[0.4,74,148],[0.07,60,145],[0.4,73,155],[0.08,60,144],[0.4,74,142],[0.08,60,146],[0.4,71,145],[0.1,60,152],[1.2,329,142],[0.97,283,141]],
+"25084347136":[[7,1975,142],[6,1391,161],[1,287,149],[6,1358,163],[4,1116,144],[0.49,129,146]],
 "25067989947":[[3,886,133],[1,252,152],[1,214,166],[1,250,156],[1,211,164],[1,253,159],[1,211,168],[1,250,162],[1,204,172],[0.27,120,142],[2,571,146],[1.6,479,142]],
 "25033817045":[[3,939,138],[0.28,90,141],[1.6,329,155],[0.13,120,122],[0.4,79,154],[0.11,90,132],[0.41,78,157],[0.1,90,134],[0.4,78,158],[0.09,60,147],[0.4,75,160],[0.08,60,146],[0.4,77,161],[0.06,60,149],[0.4,78,163],[0.09,60,150],[1.2,355,139],[1.11,333,142]],
 "25005696603":[[6,1692,141],[5,1190,160],[1,273,152],[5,1186,160],[1,271,151],[6,1401,162],[6,1312,172],[2,533,149],[1.16,304,156]],
@@ -396,7 +402,7 @@ return`<div class="card c12"><h3>Tempi medi dei partecipanti</h3><div style="dis
 <div class="pr"><i style="left:${pos(M.opt)}%;width:${pos(M.pess)-pos(M.opt)}%;background:linear-gradient(90deg,#1b9e74,#5b8def,#e58a2f)"></i><u style="left:${pos(tor)}%"></u><em style="left:${pos(tor)}%;top:0">media gruppo ${fh(tor)}</em><em style="left:${pos(M.real)}%;top:40px">tu (realistico)</em><u style="left:${pos(19800)}%;border-left-style:dashed"></u><em style="left:${pos(19800)}%;top:0">limite 5:30</em></div>
 <div class="mut" style="display:flex;justify-content:space-between"><span>2:30</span><span>3:30</span><span>4:30</span><span>5:30</span></div>
 <p class="mut">${tg.d}Torino: tempo medio circa 4:22 con 3.156 finisher nel 2025 (stima di Marathon Index); vincitori 2:14:54 (2025) e 2:11:13 (2024). Medie per sesso ed età da studi RunRepeat su oltre 100 milioni di risultati: uomini 4:21:36, donne 4:41:27 e medie per fascia d’età dai dati USA (non europei). Per Torino non ho trovato la ripartizione per sesso ed età.<br>${tg.h}La stima del gruppo combina sesso ed età come se fossero indipendenti e la scala sul tempo medio di Torino: è un ordine di grandezza, non un dato ufficiale. Non so a quale gruppo appartieni: scegli tu i filtri.</p></div>`}
-const WX={upd:"16/11/2026",t:11.0,c:"Nuvoloso",hi:11.0,lo:4.1,pp:10,end:"23/11",days:[["Lun 16",11.0,4.1,10],["Mar 17",8.2,4.6,35],["Mer 18",16.0,5.3,5],["Gio 19",15.1,6.6,40],["Ven 20",17.2,5.9,0],["Sab 21",16.1,5.5,5],["Dom 22",9.6,3.9,35],["Lun 23",14.2,3.4,0]]};
+const WX={upd:"24/11/2026",t:6.6,c:"Nuvoloso",hi:8.2,lo:5.1,pp:10,end:"01/12",days:[["Mar 24",8.2,5.1,10],["Mer 25",6.8,4.9,55],["Gio 26",8.8,4.1,15],["Ven 27",9.7,3.3,10],["Sab 28",10.0,1.6,0],["Dom 29",9.3,0.6,5],["Lun 30",7.9,1.3,0],["Mar 1",7.2,0.1,10]]};
 function wxIcon(c){const t=c.toLowerCase(),sun=`<g transform="translate(0 0)"><circle cx="17" cy="17" r="8" fill="#ffc94d"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="17" y1="2" x2="17" y2="6" stroke="#ffc94d" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 17 17)"/>`).join("")}</g>`,cloud=(x,y,f)=>`<g transform="translate(${x} ${y})" fill="${f}"><circle cx="18" cy="26" r="9"/><circle cx="30" cy="20" r="12"/><circle cx="42" cy="27" r="8"/><rect x="18" y="26" width="24" height="9"/></g>`;
 let g;if(/pioggia|temporal/.test(t))g=cloud(0,0,"#8fa6cf")+[16,28,40].map(x=>`<line x1="${x+4}" y1="40" x2="${x}" y2="49" stroke="#4a8be8" stroke-width="3" stroke-linecap="round"/>`).join("");else if(/nebb|fosch/.test(t))g=cloud(0,-4,"#b4c4de")+[38,44,50].map((y,i)=>`<line x1="${12+i*3}" y1="${y}" x2="${46-i*3}" y2="${y}" stroke="#9bb0d0" stroke-width="3" stroke-linecap="round"/>`).join("");else if(/parzial|variabil|schiarit/.test(t))g=sun+cloud(4,6,"#a9bde0");else if(/nuvol|coperto/.test(t))g=cloud(0,2,"#a9bde0");else g=`<g transform="translate(8 6) scale(1.5)">${sun}</g>`;
 return`<svg viewBox="0 0 56 52" width="64" height="60" aria-hidden="true" style="flex:none">${g}</svg>`}
@@ -405,7 +411,7 @@ return`<div class="card c12"><h3>Meteo a Torino</h3><p class="mut" style="margin
 <div class="wxg"><div style="display:flex;gap:10px;align-items:center">${wxIcon(WX.c)}<div><span class="mut">Adesso</span><b>${f1(WX.t)} °C</b><span class="mut">${WX.c}</span></div></div><div><span class="mut">Oggi</span><b>${f1(WX.lo)}–${f1(WX.hi)} °C</b><span class="mut">minima – massima</span></div><div><span class="mut">Precipitazioni</span><b>${WX.pp}%</b><span class="mut">probabilità di pioggia oggi; la più alta dei prossimi giorni è ${(m=>m[0]+" ("+m[3]+"%)")(WX.days.reduce((x,d)=>d[3]>x[3]?d:x))}</span></div>
 <div><span class="mut">Foschia e nebbia</span><b>n.d. per oggi</b><span class="mut">non ho trovato una segnalazione attendibile di nebbia o foschia per oggi</span></div><div><span class="mut">Qualità dell’aria</span><b>n.d. per oggi</b><span class="mut">ultimo dato 07/11: Buona (stazione Lingotto, aqicn.org, dati ARPA Piemonte)</span></div><div><span class="mut">Vento e umidità</span><b>n.d. per oggi</b><span class="mut">non ho trovato valori attendibili di oggi; clima di novembre: vento circa 7 km/h, umidità circa 80%, visibilità circa 9 km</span></div></div>
 <div class="wxd">${WX.days.map(d=>`<div class="${d[3]>=50?"rn":""}">${d[0]}<b>${f1(d[1],0)}° / ${f1(d[2],0)}°</b>${d[3]}% pioggia</div>`).join("")}</div>
-<p class="mut">${tg.h}Se il 29/11 fosse come adesso (${f1(WX.t)} °C) saresti nella fascia di temperatura ideale per la maratona (circa 4–10 °C): nel modello ${pen>0?"+"+f1(pen,1)+"% sul tempo":"nessuna penalità"}. Nel modello uso 7 / 9 / 11 °C e vento 5 / 7 / 15 km/h per i tre scenari di gara. La previsione disponibile arriva al ${WX.end}, quindi non è ancora possibile stimare il meteo del giorno della gara (tra ${Math.ceil((GOAL.d-new Date())/DAY)} giorni): ricontrollala dopo il 22/11 e aggiorna.</p></div>`}
+<p class="mut">${tg.h}Se il 29/11 fosse come adesso (${f1(WX.t)} °C) saresti nella fascia di temperatura ideale per la maratona (circa 4–10 °C): nel modello ${pen>0?"+"+f1(pen,1)+"% sul tempo":"nessuna penalità"}. Nel modello uso 7 / 9 / 11 °C e vento 5 / 7 / 15 km/h per i tre scenari di gara. La previsione arriva al ${WX.end}${(g=>g?` e include il giorno della gara (29/11): minima ${f1(g[2])} °C, massima ${f1(g[1])} °C, pioggia ${g[3]}%. È una previsione a pochi giorni dalla gara: ricontrollala alla vigilia. Non ho dati su vento e umidità del giorno`:"")(WX.days.find(d=>/29$/.test(d[0])))}.</p></div>`}
 V.gara=()=>{const M=model();if(!M)return'<div class="card">Servono più dati per la proiezione.</div>';const T={obj:GOAL.t,opt:M.opt,real:M.real,pess:M.pess}[S.gp],go_=M.opt-GOAL.t,gap=M.real-GOAL.t;
 const base=T/GOAL.km,wm=SEG.reduce((q,s)=>q+(s.b-s.a)*s.o,0)/GOAL.km;let cum=0;const SP=SEG.map(s=>{const pc=base+s.o-wm,len=s.b-s.a;cum+=len*pc;return{s,pc,at:cum}});
 const sc=(l,t,c)=>`<div class="zcard" style="border-top-color:${c}"><b>${l.toUpperCase()}</b><div class="v">${hms(t)}</div><div class="mut">${fpace(t,GOAL.km)} /km · mezza ${hms(t/2)}</div></div>`;
