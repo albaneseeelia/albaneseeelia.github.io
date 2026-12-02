@@ -290,11 +290,11 @@ if(vrows)todo+=`<div class="cg cgv"><b>🧳 In valigia</b>${vrows}</div>`;
 return `<div class="cc${ckCl[title]?" cl":""}"><div class="ch"><h3 class="cth" role="button" tabindex="0" aria-expanded="${!ckCl[title]}" onclick="togCol(this,'${title}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span>${title}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></h3>${extra||""}</div>${pbar(title,n,t)}<div class="ckb"><div>${todo||`<p class="sub">${title.includes("viaggio")?"Bagaglio pronto! 🧳":"Che gara sia! 🔥"}</p>`}${n?`<div class="cd${ckOpen[title]?" open":""}"><button type="button" class="cdh" aria-expanded="${!!ckOpen[title]}" onclick="togDone(this,'${title}')"><b>✅ Già preso (${n})</b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="cdb"><div>${done}</div></div></div>`:`<div class="cd"><b>✅ Già preso (0)</b></div>`}</div></div></div>`}
 const MN=l=>`<div class="mn"><button type="button" class="mb" aria-label="Svuota la lista" aria-pressed="false" onclick="togMenu(event,'${l}')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg><span>Svuota la lista</span></button></div>`;
 function renderChecklist(){ckSwitch();const ck=LS.get("ck")||{};
-$("#pc").innerHTML=`${ckWho0()}${vgCard(ck)}<div class="cols">${ckCol("🧳 Per il viaggio",CKL,(g,i)=>"L"+g+"_"+i,ck,MN("v"),true)}${ckCol("🏃 Per la gara",CKR,(g,i)=>g+"_"+i,ck,MN("g"))}</div>`;
+$("#pc").innerHTML=`${ckWho0()}${vgCard(ck)}<div class="cols">${ckCol("🧳 Per il viaggio",CKL,(g,i)=>"L"+g+"_"+i,ck,MN("v"),true)}${ckCol("🏃 Per la gara",CKR,(g,i)=>g+"_"+i,ck,MN("g"),true)}</div>`;
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#pc .pb i").forEach(i=>{i.style.width=i.dataset.w+"%"})));vgLoad()}
 /* ---------- VALIGIA CONDIVISA: voci segnate con 🧳 nella lista di ciascuno ---------- */
 var VG={};
-function ckName(k){const m=/^L(\d+)_(\d+)$/.exec(k);return m&&CKL[m[1]]?CKL[m[1]][1][m[2]]||"":""}
+function ckName(k){const m=/^(L?)(\d+)_(\d+)$/.exec(k);if(!m)return "";const L=m[1]?CKL:CKR;return L[m[2]]?L[m[2]][1][m[3]]||"":""}
 function vgItems(d){return Object.keys(d||{}).filter(k=>k[0]==="B"&&d[k]).map(k=>({x:ckName(k.slice(1)),on:!!d[k.slice(1)]})).filter(o=>o.x)}
 function vgPeople(ck){const me=ckNm(),out=[{n:me||"Io",it:vgItems(ck)}];Object.keys(VG).forEach(n=>{if(n!==me)out.push({n:n,it:vgItems(VG[n])})});return out}
 function vgBody(ck){const ppl=vgPeople(ck),tot=ppl.reduce((a,p)=>a+p.it.length,0);if(!tot)return `<p class="sub">Nessuna voce in valigia. Tocca 🧳 accanto a una voce della lista per metterla qui.</p>`;
